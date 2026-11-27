@@ -29,6 +29,10 @@ jobs:
           fi
           unzip -q -o "$ARCHIVE"
           test -f SMPCore/pom.xml
+          # Set the requested EOKD sidebar branding in the packaged default config.
+          sed -i 's/EOKD.Minekeep.gg/eokd.minekeep.gg/g' SMPCore/src/main/resources/config.yml
+          grep -F '<bold>EOKD</bold>' SMPCore/src/main/resources/config.yml
+          grep -F 'eokd.minekeep.gg' SMPCore/src/main/resources/config.yml
 
       - name: Fix Paper API version range
         working-directory: SMPCore

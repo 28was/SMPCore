@@ -18,10 +18,14 @@ jobs:
           java-version: '25'
           cache: maven
 
-      - name: Extract source archive
+      - name: Find and extract source archive
         run: |
-          test -f SMPCore-source.zip
-          unzip -q SMPCore-source.zip
+          ARCHIVE="$(find . -maxdepth 1 -type f -iname 'SMPCore-source*.zip' -print -quit)"
+          if [ -z "$ARCHIVE" ]; then
+            echo "Upload the SMPCore-source ZIP file to the repository root."
+            exit 1
+          fi
+          unzip -q "$ARCHIVE"
           test -f SMPCore/pom.xml
 
       - name: Fix Paper API version range

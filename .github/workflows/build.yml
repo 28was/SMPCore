@@ -16,7 +16,6 @@ jobs:
         with:
           distribution: temurin
           java-version: '25'
-          cache: maven
 
       - name: Find and extract source archive
         run: |

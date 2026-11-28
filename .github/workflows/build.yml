@@ -19,7 +19,7 @@ jobs:
 
       - name: Find and extract source archive
         run: |
-          ARCHIVE="SMPCore-source-v2.zip"
+          ARCHIVE="SMPCore-source-v3.zip"
           if [ ! -f "$ARCHIVE" ]; then
             ARCHIVE="$(find . -maxdepth 1 -type f -iname 'SMPCore-source*.zip' -print -quit)"
           fi
